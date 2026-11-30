@@ -171,8 +171,6 @@ window.MH = {
     { p: "tt", ref: "7471292290670152968", m: "fortnite-7471292290670152968", c: "fortnite", t: "Fortnite Arabic TikTok", f: "v", th: "3-D0Dsts_9.webp", v: 536300, cats: ["gaming"] },
     { p: "tt", ref: "7441964240275131655", c: "fortnite", t: "Fortnite Arabic TikTok", f: "v", th: "9-ByWu9pn-.webp", v: 208700, cats: ["gaming"] },
     { p: "tt", ref: "7444613375721606418", m: "fortnite-7444613375721606418", c: "fortnite", t: "Fortnite Arabic TikTok", f: "v", th: "11-CJGiaTw5.webp", v: 34500, cats: ["gaming"] },
-    { p: "tt", ref: "7511355118864911623", c: "ubisoft", t: "Ubisoft Arabic TikTok", f: "v", th: "2-DoFByFIn.webp", cats: ["gaming"] },
-    { p: "tt", ref: "7467235232014552327", c: "ubisoft", t: "Ubisoft Arabic TikTok", f: "v", th: "7-DtRmRRcZ.webp", cats: ["gaming"] },
     { p: "ig", ref: "DBMU9k6p9aA", m: "nvidia-DBMU9k6p9aA", c: "nvidia", t: "NVIDIA GeForce ME reel", f: "v", th: "5-BgNYbGi4.webp", cats: ["gaming"] },
     { p: "ig", ref: "DEPzs39PiWu", m: "predator-DEPzs39PiWu", c: "predator", t: "Predator Gaming reel", f: "v", th: "15-psAFT1dq.webp", cats: ["gaming", "ads"] },
     { p: "fb", ref: "https://www.facebook.com/watch/?v=1025731131162862", m: "pubg-1025731131162862", c: "pubg", t: "PUBG: Battlegrounds highlights", f: "h", th: "3-CmWmbDu5.webp", cats: ["gaming"] },

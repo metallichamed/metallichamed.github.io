@@ -124,7 +124,7 @@ window.MH = {
     swarmio:  ["Swarmio Media", "12-DcupgvnY.webp", "https://swarmio.inc"],
     amados:   ["Amadòs Strategies", "22-Bt5ybT9c.webp", "https://amadosstrategies.com"],
     g365:     ["365games", "21-EogdobPo.webp", "https://www.linkedin.com/company/365games"],
-    roc:      ["ROC Esports", "roc-yt.webp", "https://www.youtube.com/@TeamRoc6", 38.7e3],
+    roc:      ["Real Squad", "realsquad-yt.webp", "https://www.youtube.com/@Realsquad5", 38.6e3, "ROC Esports"],
     egamena:  ["EGAMENA", "23-DrKsyIKS.webp", "https://www.tiktok.com/@egamena"],
     // creators
     aboflah:  ["AboFlah", "aboflah-tt.webp", "https://www.youtube.com/@AboFlah", 50.8e6],
@@ -263,7 +263,7 @@ window.MH = {
     { p: "yt", ref: "QeUr8V8juxo", d: "2021-08-22", c: "aziz", t: "Aziz challenge", f: "h", v: 773315, cats: ["irl"] },
     { p: "yt", ref: "61ANCuD_Em4", d: "2026-11-12", c: "mjrm", t: "فاجأت بنتي ملك بمحل ألعاب اطفال متنقل!", f: "h", v: 1145982, cats: ["irl"] },
     { p: "yt", ref: "yh80UCaubZc", d: "2020-11-28", c: "kingsmen", t: "KingsMen ملوك التحدي", f: "h", v: 442393, cats: ["irl"] },
-    // ROC Esports (Team Roc channel) — IRL challenges, 2026
+    // Real Squad (formerly ROC Esports; same channel, renamed 12/2026) — IRL challenges, 2026
     { p: "yt", ref: "Yq8OlhCmS14", d: "2026-06-30", c: "roc", t: "تحدي الحروف مع العيال!! | حول الرياض", f: "h", v: 9919, cats: ["irl"] },
     { p: "yt", ref: "dcLNe9to6Sg", d: "2026-05-20", c: "roc", t: "خويك النكبة (مع العيال)", f: "h", v: 9674, cats: ["irl"] },
     { p: "yt", ref: "w2qvmkZzUzM", d: "2026-05-12", c: "roc", t: "تحدي الحواس | حل لغز الجريمة", f: "h", v: 8219, cats: ["irl"] },
@@ -355,7 +355,7 @@ window.MH = {
     ["10/2026 – Present", "Video Editor (Freelance)", "BasicallyIDoWrk", [
       "Edited gaming videos weekly, adding subtitles when needed, in a funny and fast-paced style, both long and short form.",
       "The videos generated 100K+ views for each new content release."]],
-    ["04/2026 – 10/2026", "Video Editor", "ROC Esports", [
+    ["04/2026 – 10/2026", "Video Editor", "Real Squad (formerly ROC Esports)", [
       "Edited IRL challenges and vlog videos for 6 content creators, inspired by Sidemen and Beta Squad, managing and syncing multiple cameras and audio tracks, cleaning audio noise for each track manually, and color correcting.",
       "Created custom intros and animations, lower thirds, score counters, visual effects and graphics."]],
     ["09/2024 – 04/2026", "Video Editor (Freelance)", "ITP Media Group", [

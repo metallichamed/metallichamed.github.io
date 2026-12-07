@@ -11,7 +11,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (n) => !n ? "" : n >= 1e6 ? String(+(n / 1e6).toFixed(n >= 1e8 ? 0 : n >= 1e7 ? 1 : 2)) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
   const wa = (m) => `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(m || T("Hi Hamed, I saw your portfolio and I'd like to talk about a video project.", "أهلاً حامد، شفت البورتفوليو بتاعك وعايز أتكلم معاك في مشروع فيديو."))}`;
-  const brand = (k) => { const b = D.brands[k] || [k, "", ""]; return { key: k, name: b[0], logo: b[1] ? `${R}assets/logos/${b[1]}` : "", link: b[2], subs: b[3] }; };
+  const brand = (k) => { const b = D.brands[k] || [k, "", ""]; return { key: k, name: b[0], logo: b[1] ? `${R}assets/logos/${b[1]}` : "", link: b[2], subs: b[3], was: b[4] }; };
+  const wasLine = (b, cls) => b.was ? `<small class="${cls}">${esc(T(`formerly ${b.was}`, `${b.was} سابقاً`))}</small>` : "";
   const initials = (n) => n.replace(/[^A-Za-z0-9؀-ۿ ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const catUrl = (k) => `${H}${k}/`;
   const CV = D.clientViews || {};
@@ -238,7 +239,7 @@
         CV[k] ? T(`${fmt(views)} views on my edits`, `${fmt(views)} مشاهدة على مونتاجي`) : "",
         n ? T(`${n} video${n > 1 ? "s" : ""} on this site`, n === 1 ? "فيديو واحد على الموقع" : n === 2 ? "فيديوهين على الموقع" : `${n} فيديوهات على الموقع`) : ""
       ].filter(Boolean).join("<br>");
-      return `<b>${esc(b.name)}</b>${sub ? `<span class="lt-sub">${esc(sub)}</span>` : ""}${made ? `<span class="lt-made">${made}</span>` : ""}${cats.length ? `<span class="lt-cats">${cats.map((c) => `<span>${esc(c)}</span>`).join("")}</span>` : ""}`; };
+      return `<b>${esc(b.name)}</b>${wasLine(b, "lt-was")}${sub ? `<span class="lt-sub">${esc(sub)}</span>` : ""}${made ? `<span class="lt-made">${made}</span>` : ""}${cats.length ? `<span class="lt-cats">${cats.map((c) => `<span>${esc(c)}</span>`).join("")}</span>` : ""}`; };
     let cur = null;
     const show = (a) => { if (cur === a) return; cur = a; tip.innerHTML = card(a.dataset.k);
       const r = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, gap = 12;
@@ -448,7 +449,7 @@
     const tile = (k, i) => { const b = brand(k), big = i < 2;
       const pic = b.logo ? `<img class="ct-logo" src="${esc(b.logo)}" alt="" loading="lazy">` : `<i class="ct-logo">${esc(initials(b.name))}</i>`;
       const inner = `${b.logo ? `<img class="ct-bg" src="${esc(b.logo)}" alt="" aria-hidden="true" loading="lazy">` : ""}<span class="ct-n" dir="ltr">${String(i + 1).padStart(2, "0")}</span>${pic}
-        <span class="ct-txt"><b>${esc(b.name)}</b>${b.subs ? `<span>${audience(b)}</span>` : ""}${CV[k] ? `<em class="ct-v" title="${T("Views on the videos I edited for them", "مشاهدات الفيديوهات اللي عملتها لهم")}">▶ ${T(`${fmt(CV[k])} views`, `${fmt(CV[k])} مشاهدة`)}</em>` : ""}</span>`;
+        <span class="ct-txt"><b>${esc(b.name)}</b>${wasLine(b, "ct-was")}${b.subs ? `<span>${audience(b)}</span>` : ""}${CV[k] ? `<em class="ct-v" title="${T("Views on the videos I edited for them", "مشاهدات الفيديوهات اللي عملتها لهم")}">▶ ${T(`${fmt(CV[k])} views`, `${fmt(CV[k])} مشاهدة`)}</em>` : ""}</span>`;
       const attrs = `class="ctile${big ? " big" : ""}" style="--i:${i}"`;
       return b.link ? `<a ${attrs} href="${esc(b.link)}" target="_blank" rel="noopener" aria-label="${esc(b.name)}">${inner}</a>` : `<div ${attrs}>${inner}</div>`; };
     el.innerHTML = `<div class="ct-bar"><div class="seg" role="group" aria-label="${T("Sort clients", "ترتيب العملاء")}"><button type="button" data-view="popular" class="on" aria-pressed="true">${T("Popular", "الأشهر")}</button><button type="button" data-view="followers" aria-pressed="false">${T("Most followers", "الأكثر متابعين")}</button></div>
@@ -468,7 +469,7 @@
   $$("[data-brandgrid]").forEach((el) => {
     const keys = el.dataset.brandgrid === "creators" ? D.order.creators : D.order.companies;
     el.innerHTML = keys.filter((k) => D.brands[k]).map((k) => { const b = brand(k);
-      const inner = `${b.logo ? `<img src="${esc(b.logo)}" alt="">` : `<i>${esc(initials(b.name))}</i>`}<b>${esc(b.name)}</b>${b.subs ? `<span>${audience(b)}</span>` : ""}`;
+      const inner = `${b.logo ? `<img src="${esc(b.logo)}" alt="">` : `<i>${esc(initials(b.name))}</i>`}<b>${esc(b.name)}</b>${wasLine(b, "ct-was")}${b.subs ? `<span>${audience(b)}</span>` : ""}`;
       return b.link ? `<a class="brandcard" href="${b.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="brandcard">${inner}</div>`; }).join("");
   });
 })();
